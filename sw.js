@@ -1,5 +1,5 @@
 // Karyer — oflayn ishlash uchun service worker
-const CACHE = 'karyer-v1';
+const CACHE = 'karyer-v2';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-512-maskable.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

@@ -946,4 +946,59 @@ bind('pg-form','pogruzhik');bind('br-form','burovoy');window.machineDelete=(type
 })();
 </script>
 
-<script>if("serviceWorker"in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script></body></html>
+<style>
+#media-dock .md-head{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#media-dock .md-head>span::before{content:"⠿ ";opacity:.6}
+#media-dock-launch{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#media-dock.md-dragging,#media-dock-launch.md-dragging{opacity:.85;cursor:grabbing;transition:none}
+</style><script>
+/* Media panelini va "🎧 Media" tugmasini barmoq/sichqoncha bilan surish */
+(function(){
+ function makeDraggable(el, handle, key){
+  if(!el||!handle) return;
+  function clamp(){
+   if(getComputedStyle(el).display==='none'||!el.style.left) return;
+   var r=el.getBoundingClientRect(), m=4;
+   var x=Math.min(Math.max(m, r.left), Math.max(m, innerWidth - r.width - m));
+   var y=Math.min(Math.max(m, r.top), Math.max(m, innerHeight - r.height - m));
+   place(x,y);
+  }
+  function place(x,y){ el.style.left=x+'px'; el.style.top=y+'px'; el.style.right='auto'; el.style.bottom='auto'; }
+  try{ var s=JSON.parse(localStorage.getItem(key)||'null'); if(s&&isFinite(s.x)&&isFinite(s.y)){ place(s.x,s.y); requestAnimationFrame(clamp); } }catch(e){}
+  var start=null, moved=false, suppress=false;
+  handle.addEventListener('pointerdown', function(e){
+   if(e.button>0) return;
+   if(handle!==el && e.target.closest('button,input,select,a')) return;
+   var r=el.getBoundingClientRect();
+   start={px:e.clientX, py:e.clientY, x:r.left, y:r.top, id:e.pointerId}; moved=false;
+  });
+  addEventListener('pointermove', function(e){
+   if(!start||e.pointerId!==start.id) return;
+   var dx=e.clientX-start.px, dy=e.clientY-start.py;
+   if(!moved && Math.hypot(dx,dy)<8) return;
+   if(!moved){ moved=true; el.classList.add('md-dragging'); try{handle.setPointerCapture(e.pointerId);}catch(_){} }
+   var r=el.getBoundingClientRect(), m=4;
+   place(Math.min(Math.max(m, start.x+dx), innerWidth-r.width-m), Math.min(Math.max(m, start.y+dy), innerHeight-r.height-m));
+   e.preventDefault();
+  }, {passive:false});
+  function end(e){
+   if(!start||(e&&e.pointerId!==start.id)) return;
+   if(moved){
+    el.classList.remove('md-dragging'); suppress=true; setTimeout(function(){suppress=false;},300);
+    var r=el.getBoundingClientRect();
+    try{ localStorage.setItem(key, JSON.stringify({x:Math.round(r.left), y:Math.round(r.top)})); }catch(_){}
+   }
+   start=null;
+  }
+  addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  // Surilgandan keyin tasodifiy "bosish" ishlamasin
+  el.addEventListener('click', function(e){ if(suppress){ e.stopPropagation(); e.preventDefault(); suppress=false; } }, true);
+  addEventListener('resize', clamp);
+  new MutationObserver(function(){ requestAnimationFrame(clamp); }).observe(el,{attributes:true,attributeFilter:['class']});
+ }
+ var dock=document.getElementById('media-dock');
+ makeDraggable(dock, dock&&dock.querySelector('.md-head'), 'karyer.mediaDockPos');
+ var btn=document.getElementById('media-dock-launch');
+ makeDraggable(btn, btn, 'karyer.mediaBtnPos');
+})();
+</script><script>if("serviceWorker"in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script></body></html>

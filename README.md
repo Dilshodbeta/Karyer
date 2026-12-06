@@ -9,3 +9,8 @@ Ekskavator (EKG-10) reys hisobi + BelAZ moduli + Media bo'limi (radio, YouTube) 
 - Telefonda: brauzer menyusi → "Bosh ekranga qo'shish" — ilova kabi ochiladi.
 
 Muallif: Juraqulov Dilshod
+
+## Telefonga o'rnatish
+- **Android (Chrome):** saytni oching → "Ilovani o'rnatish" yoki ⋮ → "Bosh ekranga qo'shish".
+- **iPhone (Safari):** Ulashish → "Bosh ekranga".
+Bir marta ochilgandan keyin internetsiz ham ishlaydi.

@@ -11,12 +11,12 @@ Ekskavator (EKG-10) reys hisobi · BelAZ · Pogruzhik · Boshqaruv · VAXTA PRO 
 
 | Qurilma | Bir bosishda yuklab olish | Qanday o‘rnatiladi |
 |---|---|---|
-| 🤖 **Android** | [**Karyer_Boshqaruv.apk**](https://github.com/Dilshodbeta/Karyer/releases/latest/download/Karyer_Boshqaruv.apk) | Oching → «noma’lum manbalar»ga ruxsat bering → «O‘rnatish» |
-| 🪟 **Windows** | [**Karyer_Boshqaruv_Setup.exe**](https://github.com/Dilshodbeta/Karyer/releases/latest/download/Karyer_Boshqaruv_Setup.exe) | Oching → «Keyingi» → «O‘rnatish». Ko‘k oyna chiqsa: «Подробнее» → «Выполнить в любом случае» |
+| 🤖 **Android** | [**Karyer_Boshqaruv.apk**](https://github.com/Dilshodbeta/Karyer/raw/main/dist/Karyer_Boshqaruv.apk) | Oching → «noma’lum manbalar»ga ruxsat bering → «O‘rnatish» |
+| 🪟 **Windows** | [**Karyer_Boshqaruv_Setup.exe**](https://github.com/Dilshodbeta/Karyer/raw/main/dist/Karyer_Boshqaruv_Setup.exe) | Oching → «Keyingi» → «O‘rnatish». Ko‘k oyna chiqsa: «Подробнее» → «Выполнить в любом случае» |
 | 🌐 **Brauzer** | [**Onlayn ochish**](https://dilshodbeta.github.io/Karyer/) | O‘rnatish shart emas — telefon yoki kompyuterda ochiladi |
 | 📱 **iPhone** | [Saytni Safari’da oching](https://dilshodbeta.github.io/Karyer/) | Ulashish → «Bosh ekranga» |
 
-Barcha versiyalar: [Releases](https://github.com/Dilshodbeta/Karyer/releases) · muallif: Juraqulov Dilshod
+Versiya **1.4** · internetsiz ishlaydi · muallif: Juraqulov Dilshod
 
 ---
 
@@ -51,6 +51,7 @@ Hamma ma’lumot faqat **sizning qurilmangizda** saqlanadi va hech qayerga yubor
 | `index.html` | Butun dastur — bitta HTML fayl (sayt shu fayldan ochiladi) |
 | `manifest.json`, `sw.js`, `icon-*.png` | Telefonga «ilova» qilib o‘rnatish va internetsiz ishlash uchun |
 | `qr.png` | Sayt havolasining QR kodi — e’lon va Telegram guruhlar uchun |
+| `dist/` | Tayyor Android APK va Windows o‘rnatuvchisi |
 
 ## Muallif
 
